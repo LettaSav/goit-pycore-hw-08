@@ -5,6 +5,7 @@ from prompt_toolkit import PromptSession
 
 session = PromptSession()
 
+
 # Base class for all fields in a contact record
 class Field:
     def __init__(self, value):
@@ -40,16 +41,16 @@ class Birthday(Field):
 class Record:
     def __init__(self, name):
         self.name = Name(name)      # Store the contact's name as a Name object
-# Initialize an empty list to hold Phone objects
+    # Initialize an empty list to hold Phone objects
         self.birthday = None
         self.phones = []
 
     def add_phone(self, phone_number):
-#Add a new phone number to the contact after validating it.
+        # Add a new phone number to the contact after validating it.
         self.phones.append(Phone(phone_number))
 
     def remove_phone(self, phone_number):
-#Remove a phone number from the contact if it exists.
+        # Remove a phone number from the contact if it exists.
         for phone in self.phones:
             if phone.value == phone_number:
                 self.phones.remove(phone)
@@ -75,7 +76,7 @@ class Record:
         return None   # Return None only after checking all phones
 
     def add_birthday(self, birthday_date):
-#Add a birthday date to the contact after validating it.
+        # Add a birthday date to the contact after validating it.
         self.birthday = Birthday(birthday_date)
 
     def __str__(self):
@@ -85,7 +86,6 @@ class Record:
 
 # Represents an address book that stores multiple contact records
 class AddressBook(UserDict):
-# Add a new record to the address book
     def add_record(self, record: Record):
         self.data[record.name.value] = record
 
@@ -98,7 +98,7 @@ class AddressBook(UserDict):
         if name in self.data:
             del self.data[name]
 
-# Get upcoming birthdays within the next 7 days
+    # Get upcoming birthdays within the next 7 days
     def get_upcoming_birthdays(self):
         today = datetime.today().date()
         upcoming_birthdays = []
@@ -128,7 +128,8 @@ class AddressBook(UserDict):
                 "congratulation_date": congratulation_date.strftime("%d.%m.%Y")
             })
         return upcoming_birthdays
-    
+
+
 class HintCompleter(Completer):
     def __init__(self, commands):
         self.commands = commands
@@ -138,6 +139,7 @@ class HintCompleter(Completer):
         for command in self.commands:
             if command.startswith(text):
                 yield Completion(command, start_position=-len(document.text_before_cursor))
+
 
 completer = HintCompleter(commands=[
         "hello", "add", "change", "phone", "add-birthday", "show-birthday", "birthdays", "all", "exit", "close"])

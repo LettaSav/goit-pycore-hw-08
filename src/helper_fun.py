@@ -97,7 +97,7 @@ def add_birthday(args, book):
 def show_all(book):
     if not book.data:
         return "Your contact list is as empty as my hope for your social life."
-      
+
     table = Table(
         title="[bold cyan]📇 All Contacts[/bold cyan]",
         title_style="bold cyan",
@@ -113,7 +113,7 @@ def show_all(book):
         phones = "; ".join(p.value for p in record.phones) if record.phones else "—"
         birthday = record.birthday.value.strftime("%d.%m.%Y") if record.birthday else "—"
         table.add_row(record.name.value, phones, birthday)
-    
+
     # Return the table object (not a string!)
     return table
 
@@ -147,5 +147,5 @@ def birthdays(args, book):
 
     for item in upcoming:
         table.add_row(item["name"], item["congratulation_date"])
-    
+
     return table

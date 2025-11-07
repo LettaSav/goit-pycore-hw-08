@@ -1,9 +1,9 @@
 
 import random
-from rich.console import Console 
-from src.messages import WELCOME_MESSAGES, GOODBYE_MESSAGES, SAVED_MESSAGES, HELLO_MESSAGES, MAGENTA_BOLD
+from rich.console import Console
+from src.messages import WELCOME_MESSAGES, GOODBYE_MESSAGES, SAVED_MESSAGES, HELLO_MESSAGES
 from src.helper_fun import (parse_input, save_data, load_data, add_contact, change_contact, show_phone, show_all,
-                           add_birthday, show_birthday, birthdays)
+                            add_birthday, show_birthday, birthdays)
 from src.classes import completer
 from prompt_toolkit import PromptSession
 from prompt_toolkit.styles import Style
@@ -12,14 +12,15 @@ console = Console()
 session = PromptSession()
 PROMPT_STYLE = Style.from_dict({'prompt': 'bold magenta'})
 
+
 def main():
     book = load_data()
     console.clear()
     console.print(random.choice(WELCOME_MESSAGES))
     console.print()
     while True:
-        user_input = session.prompt([("class:prompt", "Enter a command ➤  ")], completer = completer,
-                                    style=PROMPT_STYLE, reserve_space_for_menu = 4, complete_while_typing = True)
+        user_input = session.prompt([("class:prompt", "Enter a command ➤  ")], completer=completer,
+        style=PROMPT_STYLE, reserve_space_for_menu=4, complete_while_typing=True)
         console.print()
         command, args = parse_input(user_input)
 
@@ -59,6 +60,7 @@ def main():
             case _:
                 console.print("That’s not a command. That’s a cry for help.")
                 console.print()
+
 
 if __name__ == "__main__":
     main()
